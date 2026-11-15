@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (2026-11-15)
+
+- **Installs from collections again.** The installer refused when Rapport was installed but not yet ticked, which is how collections install.
+
 ## 0.2.6 (2026-11-09)
 
 - **Vulgar Settlers & Visitors, through Rapport.** With VSV installed, Chemistry pairs its visitors and settlers instead, so orientation, personalities, consent and private spots apply. VSV's menu still decides who and when. MCM: Visitors.

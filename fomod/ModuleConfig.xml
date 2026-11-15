@@ -6,10 +6,19 @@
 
   <!-- FOMOD standard rule 2: the plugins both managers can see, and refuse the install without.
        Chemistry is scripts only and runs on every game version, so no gameDependency. Rapport's own
-       version is checked at run time (Rapport.log says so once if it is too old). -->
+       version is checked at run time (Rapport.log says so once if it is too old).
+       Installed counts, ticked or not (0.2.7): a collection ticks its plugins only at the end, so
+       Rapport.esp is deployed but still unticked ("Inactive") when this installer runs, and an
+       Active-only check refused every collection install (Ivy Rev 29). -->
   <moduleDependencies operator="And">
-    <fileDependency file="Rapport.esp" state="Active"/>
-    <fileDependency file="AAF.esm" state="Active"/>
+    <dependencies operator="Or">
+      <fileDependency file="Rapport.esp" state="Active"/>
+      <fileDependency file="Rapport.esp" state="Inactive"/>
+    </dependencies>
+    <dependencies operator="Or">
+      <fileDependency file="AAF.esm" state="Active"/>
+      <fileDependency file="AAF.esm" state="Inactive"/>
+    </dependencies>
   </moduleDependencies>
 
   <requiredInstallFiles>
