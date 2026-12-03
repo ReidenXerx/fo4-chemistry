@@ -1,0 +1,143 @@
+{
+  "mod": "Chemistry",
+  "name": "Chemistry",
+  "version": "0.2.8",
+  "author": "DuduPhudu",
+  "nexus": 109225,
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Chemistry",
+        "Adult NPCs now and then start a scene with each other, because they chose to: the right two, in the right place, not too often.",
+        "",
+        "Chemistry decides who and when; [[Rapport/overview|Rapport]] runs the scene. Everything Rapport does (orientation, personas, faces, voices, private spots, clothes back on) applies.",
+        "",
+        "# Start here",
+        "- [[choosing]]: how a pair is chosen",
+        "- [[rare]]: how often, and how to make it rarer",
+        "- [[bonds]]: bonds, personas and faithfulness",
+        "- [[visitors]]: Vulgar Settlers & Visitors",
+        "- [[off]]: turning it off",
+        "- [[controls]]: the test keys",
+        "- [[settings]]: every option"
+      ]
+    },
+    {
+      "id": "choosing",
+      "title": "How a pair is chosen",
+      "text": [
+        "Every {setting:Chemistry:fPollSeconds:General|30} s Chemistry looks at the pairs Rapport can see and either picks one or picks none.",
+        "",
+        "# The score",
+        "A pair's score is Rapport's (standing close, a shared faction, indoors, night, few onlookers) plus Chemistry's own reasons. It must reach {setting:Chemistry:fMinimumScore:General|0.9}.",
+        "",
+        "# Their place",
+        "- One of them lives here: +{setting:Chemistry:fOwnPlaceBonus:Place|0.45}",
+        "- A building their faction owns: +{setting:Chemistry:fFactionPlaceBonus:Place|0.2}",
+        "- Each onlooker past Rapport's free ones: -{setting:Chemistry:fCrowdPenalty:Place|0.15}, at most -{setting:Chemistry:fCrowdPenaltyCap:Place|0.6}. Not in their own home.",
+        "- Two raiders: +{setting:Chemistry:fRaiderBonus:Place|0.2}",
+        "",
+        "# Who is never picked",
+        "- Anyone talking with you, or in a scene you are in",
+        "- Anyone still resting from their last scene, see [[rare]]",
+        "- Anyone before you leave Vault 111",
+        "",
+        "# Refusals",
+        "When AAF refuses someone, Chemistry leaves them alone for {setting:Chemistry:fRefusalBackoffHours:Refusals|2} game hours, longer after each refusal, never more than {setting:Chemistry:fRefusalBackoffCap:Refusals|48}.",
+        "",
+        "# Servitrons",
+        "A Servitron is always willing: nothing in Chemistry holds her back. Her partner still has their own reasons."
+      ]
+    },
+    {
+      "id": "rare",
+      "title": "How often",
+      "text": [
+        "# Two limits",
+        "- **Between scenes**: at most one scene every {setting:Chemistry:fSceneGapHours:General|6} game hours, anywhere. The more people around, the more pairs could say yes, so this keeps it rare.",
+        "- **Rest per person**: after a scene, each of the two rests {setting:Chemistry:fCooldownHours:General|24} game hours.",
+        "",
+        "Raiders are the exception: they skip the time between scenes and the crowd penalty.",
+        "",
+        "# Fewer scenes",
+        "- Raise **Between scenes** and **Rest per person**",
+        "- Raise **Score needed** ({setting:Chemistry:fMinimumScore:General|0.9})",
+        "- Set **Raiders** to 0 so raiders like each other no more than anyone else",
+        "All on MCM > Chemistry > Autonomy."
+      ]
+    },
+    {
+      "id": "bonds",
+      "title": "Bonds and personas",
+      "text": [
+        "# Bonds",
+        "A pair's bond in Rapport (-1 to +1) counts {setting:Chemistry:fBondWeight:Bond|1} times, never more than {setting:Chemistry:fBondCap:Bond|0.45} either way, so one couple cannot own a settlement. Married couples count before their first scene too.",
+        "",
+        "# Personas",
+        "- Both the same persona: +{setting:Chemistry:fKindredBonus:Personas|0.1}",
+        "- A romantic and a vulgar: -{setting:Chemistry:fClashPenalty:Personas|0.1}",
+        "- Each vulgar one with a crowd watching: +{setting:Chemistry:fAudienceBonus:Personas|0.15}",
+        "- Each reticent one with a crowd watching: -{setting:Chemistry:fShyPenalty:Personas|0.3}",
+        "",
+        "# Faithfulness",
+        "Every NPC has a fixed faithfulness from 0 to 1. Someone married or courting pays {setting:Chemistry:fFaithWeight:Personas|0.6} times it to pair with anyone else (0 turns it off).",
+        "",
+        "# Your lover",
+        "With Overture, someone who is your lover pays the same cost with anyone else, and straying is recorded as an affair: {setting:Chemistry:bLoverSpokenFor:Personas|On}."
+      ]
+    },
+    {
+      "id": "visitors",
+      "title": "Vulgar Settlers & Visitors",
+      "text": [
+        "With Vulgar Settlers & Visitors installed, Chemistry pairs its visitors and settlers through Rapport, so orientation, personas, consent and private spots apply to them too: {setting:Chemistry:bVisitors:Visitors|On}.",
+        "",
+        "VSV's own menu still chooses who and when: settlers, F/F, M/M, Nighttime Only, Indoors/Sheltered Only, and the Cooldown Between Scenes.",
+        "",
+        "While this is on, VSV's own pairing is switched off (its Enable Mod shows off), and switching it back on there hands the pairing to Chemistry again.",
+        "",
+        "> Turn this off before removing Chemistry, or VSV stays switched off."
+      ]
+    },
+    {
+      "id": "off",
+      "title": "Turning it off",
+      "text": [
+        "# Everywhere",
+        "MCM > Chemistry > Autonomy > **Autonomous scenes**: {setting:Chemistry:bEnabled:General|On}. Off, nothing starts on its own.",
+        "",
+        "# In settlements",
+        "Settlement scenes from Vulgar Settlers & Visitors have their own switch:",
+        "- MCM > Chemistry > Visitors > **Visitor scenes through Rapport** off",
+        "- then MCM > Vulgar Settlers & Visitors > **Enable Mod** off",
+        "",
+        "# It never started",
+        "Chemistry waits until you leave Vault 111. If an alternate start means that never happens, press MCM > Chemistry > Autonomy > **Start now**."
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Test keys",
+      "text": [
+        "For trying it out. Bind them in MCM > Chemistry > Debug.",
+        "- Decide now, forced: {key:Chemistry:ChemistryDecideNowForced|no key yet}. The best pair Rapport offers, even under the bar, resting or backed off.",
+        "- Decide now, real: {key:Chemistry:ChemistryDecideNowReal|no key yet}. The ordinary pass now instead of at the next look, with every rule. The HUD says what it came to.",
+        "",
+        "# The log",
+        "Chemistry writes into Rapport.log (Documents\\My Games\\Fallout4\\F4SE), lines starting chemistry:. How much: {setting:Chemistry:iLogLevel:General|1} (0 only what it does, 1 the full table when it acts, 2 the table every pass)."
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "mcm": true,
+      "text": [
+        "Everything is in MCM > Chemistry. Crowd tolerance (the free onlookers) is on Rapport's Scene choice page: both mods use that one number.",
+        "",
+        "Every option, with the value set now:"
+      ]
+    }
+  ]
+}

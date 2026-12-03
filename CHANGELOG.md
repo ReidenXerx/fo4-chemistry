@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.8 (2026-12-03)
+- An in-game manual for Wiki Framework (F1): how a pair is chosen, how to make scenes rarer or turn them off, and every setting with your current values. Without Wiki Framework it does nothing.
+
 ## 0.2.7 (2026-11-15)
 
 - **Installs from collections again.** The installer refused when Rapport was installed but not yet ticked, which is how collections install.

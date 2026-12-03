@@ -63,6 +63,11 @@ $mcm = Join-Path $root 'data\MCM'
 if (-not (Test-Path $mcm)) { throw "MISSING: data\MCM -- run scripts/build-mcm.py" }
 Copy-Item $mcm $stage -Recurse -Force
 
+# The in-game manual for Wiki Framework (Nexus 112143). Soft: without it the file does nothing.
+$wiki = Join-Path $root 'data\WikiFramework'
+if (-not (Test-Path $wiki)) { throw "MISSING: data\WikiFramework" }
+Copy-Item $wiki $stage -Recurse -Force
+
 foreach ($doc in 'LICENSE', 'README.md') {
     $p = Join-Path $root $doc
     # Under Docs\Chemistry, never the Data root: every mod's LICENSE and README would collide
