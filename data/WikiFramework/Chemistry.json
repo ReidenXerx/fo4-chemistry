@@ -1,7 +1,7 @@
 {
   "mod": "Chemistry",
   "name": "Chemistry",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "author": "DuduPhudu",
   "nexus": 109225,
   "pages": [
@@ -20,7 +20,7 @@
         "- [[bonds]]: bonds, personas and faithfulness",
         "- [[visitors]]: Vulgar Settlers & Visitors",
         "- [[off]]: turning it off",
-        "- [[controls]]: the test keys",
+        "- [[controls]]: the keys",
         "- [[settings]]: every option"
       ]
     },
@@ -119,11 +119,19 @@
     },
     {
       "id": "controls",
-      "title": "Test keys",
+      "title": "Controls",
       "text": [
-        "For trying it out. Bind them in MCM > Chemistry > Debug.",
-        "- Decide now, forced: {key:Chemistry:ChemistryDecideNowForced|no key yet}. The best pair Rapport offers, even under the bar, resting or backed off.",
-        "- Decide now, real: {key:Chemistry:ChemistryDecideNowReal|no key yet}. The ordinary pass now instead of at the next look, with every rule. The HUD says what it came to.",
+        "Chemistry needs no key to play: its two keys are test keys.",
+        "",
+        "# Keyboard and mouse",
+        "Set these in MCM > Chemistry > Debug > Hotkeys. Until you bind one there, none is set.",
+        "- Decide now, forced: {key:Chemistry:ChemistryDecideNowForced|not set}. The best pair Rapport offers, even under the bar, resting or backed off.",
+        "- Decide now, real: {key:Chemistry:ChemistryDecideNowReal|not set}. The ordinary pass now instead of at the next look, with every rule. The HUD says what it came to.",
+        "",
+        "# Controller",
+        "- The hotkeys are keyboard only.",
+        "- Decide now, forced: MCM > Chemistry > Debug > **Decide now - FORCED**",
+        "- Decide now, real: MCM > Chemistry > Debug > **Decide now - REAL**",
         "",
         "# The log",
         "Chemistry writes into Rapport.log (Documents\\My Games\\Fallout4\\F4SE), lines starting chemistry:. How much: {setting:Chemistry:iLogLevel:General|1} (0 only what it does, 1 the full table when it acts, 2 the table every pass)."

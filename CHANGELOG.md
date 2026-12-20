@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.9 (2026-12-20)
+- In-game manual: a Controls page with keyboard and controller. The two test keys are keyboard only; with a controller, use the buttons in MCM > Chemistry > Debug.
+
 ## 0.2.8 (2026-12-03)
 - An in-game manual for Wiki Framework (F1): how a pair is chosen, how to make scenes rarer or turn them off, and every setting with your current values. Without Wiki Framework it does nothing.
 
